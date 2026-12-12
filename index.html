@@ -9,19 +9,20 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%236aaa64'/%3E%3Cpath d='M13 24h9l4-6h12l4 6h9v25H13z' fill='none' stroke='white' stroke-width='4.5' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='36' r='7.5' fill='none' stroke='white' stroke-width='4.5'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="og-icon.png">
 
-<!-- Link preview. Once this page is hosted, change og-image.png and og:url to full https addresses. -->
+<!-- Link preview. og-image.png must sit next to this page on snapdle-pi.vercel.app. -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Snapdle">
 <meta property="og:title" content="Snapdle: the Wordle photo booth">
 <meta property="og:description" content="Guess the word, strike a pose after every guess, and take home your photostrip.">
-<meta property="og:image" content="og-image.png">
+<meta property="og:url" content="https://snapdle-pi.vercel.app/">
+<meta property="og:image" content="https://snapdle-pi.vercel.app/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Snapdle logo tiles next to a photostrip with colored headbands">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Snapdle: the Wordle photo booth">
 <meta name="twitter:description" content="Guess the word, strike a pose after every guess, and take home your photostrip.">
-<meta name="twitter:image" content="og-image.png">
+<meta name="twitter:image" content="https://snapdle-pi.vercel.app/og-image.png">
 
 <style>
   :root{
@@ -468,7 +469,7 @@ function star(x,cx,cy,r,col){x.save();x.translate(cx,cy);x.fillStyle=col;x.begin
 
 async function buildStrip(won){
   const n=photos.length,W=660,M=46,fw=W-M*2,pw=fw-28,ph=pw*.75,fh=ph+28+34,gapY=44,head=250;
-  const gridS=24,gridG=6,foot=150+n*(gridS+gridG)+40;
+  const gridS=24,gridG=6,foot=150+n*(gridS+gridG)+86;
   const H=head+n*(fh+gapY)+foot;
   const c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
   const R=rng(Date.now()%100000);
@@ -541,6 +542,15 @@ async function buildStrip(won){
   x.fillText(new Date().toLocaleDateString(undefined,{weekday:"long",year:"numeric",month:"long",day:"numeric"}).toUpperCase(),W/2,fy+94);
   const gw=COLS*gridS+(COLS-1)*gridG,gx=(W-gw)/2;
   for(let i=0;i<n;i++)for(let k=0;k<COLS;k++){x.fillStyle=COLOR[results[i][k]];rr(x,gx+k*(gridS+gridG),fy+120+i*(gridS+gridG),gridS,gridS,3);x.fill();}
+  // play link
+  const ly=fy+120+n*(gridS+gridG)+40;
+  x.textAlign="center";x.textBaseline="alphabetic";
+  x.font="700 19px 'Helvetica Neue',Arial,sans-serif";
+  const lbl="Play it: ",url="https://snapdle-pi.vercel.app/",lw=x.measureText(lbl).width;
+  x.font="19px 'Helvetica Neue',Arial,sans-serif";const uw=x.measureText(url).width,lx=(W-lw-uw)/2;
+  x.textAlign="left";x.fillStyle="#1a1a1b";x.font="700 19px 'Helvetica Neue',Arial,sans-serif";x.fillText(lbl,lx,ly);
+  x.font="19px 'Helvetica Neue',Arial,sans-serif";x.fillText(url,lx+lw,ly);
+  x.fillStyle=COLOR.correct;x.fillRect(lx+lw,ly+5,uw,2.5);
   // stamp
   x.save();x.translate(W-112,fy+128);x.rotate(-.22);x.globalAlpha=.8;
   x.strokeStyle=COLOR.correct;x.fillStyle=COLOR.correct;x.lineWidth=3;
