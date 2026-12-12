@@ -40,7 +40,9 @@
   header h1{margin:0;font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:30px;display:flex;align-items:center;gap:8px}
   header h1 svg{width:24px;height:24px}
   #helpBtn{position:absolute;right:14px;background:none;border:2px solid var(--text);border-radius:50%;width:26px;height:26px;font-weight:700;cursor:pointer;font-size:14px;line-height:1}
-  #status{position:absolute;left:14px;font-size:13px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#555}
+  #menuBtn{position:absolute;left:10px;background:none;border:0;width:40px;height:40px;cursor:pointer;display:flex;align-items:center;justify-content:center;border-radius:6px}
+  #menuBtn:hover{background:rgba(0,0,0,.06)}
+  #status{position:absolute;left:58px;font-size:13px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#555}
 
   #history{position:fixed;left:16px;top:50%;transform:translateY(-50%);z-index:5;display:flex;flex-direction:column;gap:4px;
     padding:10px;background:rgba(255,255,255,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:10px;box-shadow:0 4px 18px rgba(0,0,0,.18)}
@@ -102,6 +104,30 @@
   #helpCard .ex div{width:36px;height:36px;border:2px solid var(--border-filled);display:flex;align-items:center;justify-content:center;font-weight:700}
   #helpCard .ex div.correct,#helpCard .ex div.present,#helpCard .ex div.absent{color:#fff;border-color:transparent}
 
+  #menu{z-index:45;background:rgba(0,0,0,.4);justify-content:flex-start;align-items:stretch}
+  #menu.show{display:flex}
+  #drawer{width:min(360px,88vw);background:#fff;height:100%;overflow:auto;box-shadow:4px 0 24px rgba(0,0,0,.2);animation:slideIn .22s ease-out;display:flex;flex-direction:column}
+  #drawerHead{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 10px;border-bottom:1px solid var(--border)}
+  #drawerHead h3{margin:0;font-family:Georgia,serif;font-size:24px}
+  #closeMenu{background:none;border:0;font-size:28px;line-height:1;cursor:pointer;color:#555;width:36px;height:36px}
+  .sect{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#787c7e;padding:16px 16px 6px}
+  .game{display:flex;align-items:center;gap:14px;padding:12px 16px;text-decoration:none;color:var(--text);border-bottom:1px solid #f0f0f0}
+  .game:hover{background:#f6f7f8}
+  .gIcon{width:48px;height:48px;border-radius:8px;flex-shrink:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .gText{flex:1;min-width:0}
+  .gText b{display:block;font-size:17px;margin-bottom:2px}
+  .gText span{display:block;font-size:13px;color:#666;line-height:1.35}
+  .gTag{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#fff;background:var(--green);border-radius:999px;padding:4px 8px}
+  .gArrow{color:#999;font-size:22px}
+  .cGrid{display:grid;grid-template-columns:1fr 1fr;gap:3px;width:100%;height:100%;padding:6px;background:#efefe6}
+  .cGrid i{border-radius:3px}
+  #drawerFoot{margin-top:auto;padding:16px;font-size:12px;color:#888}
+  .linkBtn{background:none;border:0;color:var(--text);text-decoration:underline;font-size:15px;cursor:pointer;margin-top:14px;font-family:inherit}
+  .credit{margin-top:14px;font-size:14px;color:#555}
+  .credit a{color:var(--text);font-weight:700;text-decoration:none;border-bottom:2px solid var(--green)}
+  .credit a:hover{color:var(--green)}
+  #drawerFoot .credit{margin-top:10px}
+  @keyframes slideIn{from{transform:translateX(-100%)}to{transform:none}}
   @keyframes flash{0%{opacity:1}100%{opacity:0}}
   @keyframes printOut{to{transform:translateY(0)}}
   @keyframes drop{0%{transform:translateY(-30px) rotate(-8deg);opacity:0}100%{transform:none;opacity:1}}
@@ -122,6 +148,7 @@
 <canvas id="fx"></canvas>
 
 <header>
+  <button id="menuBtn" aria-label="More games"><svg width="22" height="22" viewBox="0 0 24 24"><path fill="#1a1a1b" d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg></button>
   <div id="status"></div>
   <h1><svg viewBox="0 0 24 24" fill="none" stroke="#1a1a1b" stroke-width="2.2" stroke-linejoin="round"><path d="M3 8h3l2-3h8l2 3h3v12H3z"/><circle cx="12" cy="13" r="4"/></svg>Snapdle</h1>
   <button id="helpBtn" aria-label="How to play">?</button>
@@ -142,6 +169,8 @@
   <button class="btn" id="startBtn">Play with camera</button>
   <button class="btn ghost" id="noCamBtn">Play without camera</button>
   <div class="small">Your photos stay on this device. Nothing is uploaded.</div>
+  <button class="linkBtn" data-menu>More photo booth games</button>
+  <div class="credit">Made by <a href="https://linktr.ee/taliyahengineering" target="_blank" rel="noopener">Taliyah</a></div>
 </div>
 
 <div class="overlay" id="printOverlay">
@@ -155,7 +184,32 @@
   <div id="printBtns">
     <button class="btn green" id="dlBtn">Download strip</button>
     <button class="btn" id="againBtn">Play again</button>
+    <button class="btn ghost" data-menu>More games</button>
   </div>
+</div>
+
+<div class="overlay" id="menu">
+  <nav id="drawer" aria-label="More games">
+    <div id="drawerHead"><h3>Photo booth games</h3><button id="closeMenu" aria-label="Close">&times;</button></div>
+    <div class="sect">Now playing</div>
+    <a class="game" href="#" id="snapdleItem">
+      <div class="gIcon" style="background:var(--green)"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"><path d="M3 8h3l2-3h8l2 3h3v12H3z"/><circle cx="12" cy="13" r="4"/></svg></div>
+      <div class="gText"><b>Snapdle</b><span>Guess the word in 6 tries.</span></div>
+      <span class="gTag">Playing</span>
+    </a>
+    <div class="sect">More games</div>
+    <a class="game" href="https://krill-shot.vercel.app/" target="_blank" rel="noopener">
+      <div class="gIcon" style="background:linear-gradient(160deg,#4fb3d9,#1d5f8a)"><svg width="34" height="34" viewBox="0 0 40 40"><path d="M8 24c2-9 12-14 22-10 3 1 4 4 2 6-5 5-14 9-22 7z" fill="#ff8fb1"/><path d="M14 18c1 2 1 5 0 8M19 16c1 3 1 6 0 9M24 15c1 3 1 6 0 8" stroke="#e4628b" stroke-width="1.6" fill="none"/><circle cx="29" cy="17" r="1.8" fill="#1a1a1b"/><path d="M31 15c3-4 6-5 8-5M31 16c3-2 6-2 8-1" stroke="#ff8fb1" stroke-width="1.3" fill="none"/><path d="M9 26l-4 4M12 27l-2 5M16 27l-1 5" stroke="#ff8fb1" stroke-width="1.5"/><circle cx="9" cy="10" r="1.6" fill="#fff" opacity=".7"/><circle cx="13" cy="6" r="1" fill="#fff" opacity=".6"/></svg></div>
+      <div class="gText"><b>Krill Shot</b><span>Trivia where rare and faster answers score more.</span></div>
+      <span class="gArrow">&rsaquo;</span>
+    </a>
+    <a class="game" href="https://connections-photobooth-pi.vercel.app/" target="_blank" rel="noopener">
+      <div class="gIcon"><div class="cGrid"><i style="background:#f9df6d"></i><i style="background:#a0c35a"></i><i style="background:#b0c4ef"></i><i style="background:#ba81c5"></i></div></div>
+      <div class="gText"><b>Connections Photobooth</b><span>Use your fingers to drop word cards into correct categories.</span></div>
+      <span class="gArrow">&rsaquo;</span>
+    </a>
+    <div id="drawerFoot">Games open in a new tab, so your Snapdle game stays put.<div class="credit">Made by <a href="https://linktr.ee/taliyahengineering" target="_blank" rel="noopener">Taliyah</a></div></div>
+  </nav>
 </div>
 
 <div class="overlay" id="helpOverlay">
@@ -525,6 +579,14 @@ async function startCamera(){
 $("#startBtn").onclick=async()=>{ac();await startCamera();$("#startScreen").classList.remove("show");newGame();};
 $("#noCamBtn").onclick=()=>{ac();useCam=false;$("#startScreen").classList.remove("show");newGame();};
 $("#againBtn").onclick=()=>{$("#printOverlay").classList.remove("show");newGame();};
+function openMenu(){$("#menu").classList.add("show");}
+function closeMenu(){$("#menu").classList.remove("show");}
+$("#menuBtn").onclick=openMenu;
+document.querySelectorAll("[data-menu]").forEach(b=>b.onclick=openMenu);
+$("#closeMenu").onclick=closeMenu;
+$("#snapdleItem").onclick=e=>{e.preventDefault();closeMenu();};
+$("#menu").addEventListener("click",e=>{if(e.target.id==="menu")closeMenu();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu();});
 $("#helpBtn").onclick=()=>$("#helpOverlay").classList.add("show");
 $("#closeHelp").onclick=()=>$("#helpOverlay").classList.remove("show");
 cam.addEventListener("loadedmetadata",()=>{pose=null;});
